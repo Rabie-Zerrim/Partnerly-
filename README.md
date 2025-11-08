@@ -193,6 +193,7 @@ Test scheduled reminders instantly - perfect for demonstrations and professor re
 
 ### PDF Export & Additional Features
 <img src="assets/screenshots/export pdf.png" width="300" alt="PDF Export"> <img src="assets/screenshots/profanity test.png" width="300" alt="Profanity Filter">
+<img width="445" height="856" alt="image" src="https://github.com/user-attachments/assets/b926f3ea-5d48-4b6b-9326-a32fc22050d3" />
 
 Export partnership reports to PDF and built-in profanity filtering for data integrity.
 
