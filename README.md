@@ -170,7 +170,31 @@ Perfect for demonstrations or testing:
 
 ## 📸 Screenshots
 
-*Coming soon - Add your app screenshots here*
+### Companies Management
+<img src="assets/screenshots/companies.png" width="300" alt="Companies Screen">
+
+Manage your business partnerships with verification badges and status indicators.
+
+---
+
+### Analytics Dashboard
+<img src="assets/screenshots/analytics 1.png" width="300" alt="Analytics Overview"> <img src="assets/screenshots/analytics 2.png" width="300" alt="Analytics Details">
+
+Comprehensive analytics with interactive charts showing partnership distribution, status breakdown, and trends.
+
+---
+
+### Settings & Testing
+<img src="assets/screenshots/settings1.png" width="300" alt="Settings Screen"> <img src="assets/screenshots/settings 2.png" width="300" alt="Settings Testing">
+
+Test scheduled reminders instantly - perfect for demonstrations and professor reviews.
+
+---
+
+### PDF Export & Additional Features
+<img src="assets/screenshots/export pdf.png" width="300" alt="PDF Export"> <img src="assets/screenshots/profanity test.png" width="300" alt="Profanity Filter">
+
+Export partnership reports to PDF and built-in profanity filtering for data integrity.
 
 ## 🧪 Testing for Professors/Demos
 
