@@ -1,0 +1,934 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                     BEST JOBS APP - COMPLETE TESTING SCENARIO                ║
+║                          End-to-End Feature Testing                          ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📱 DEVICE SETUP
+══════════════
+✓ Launch emulator: Medium_Phone_API_36.0
+✓ Run: flutter run
+✓ Grant notification permissions when prompted
+✓ Allow storage permissions when prompted
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 1: INITIAL SETUP & NOTIFICATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Set up notifications and test basic functionality
+
+Step 1: Configure Notifications
+--------------------------------
+1. Launch app (starts on Analytics Dashboard)
+2. Tap "Settings" tab (gear icon) in bottom navigation
+3. Scroll to "Notifications" section
+4. Toggle "Enable Notifications" to ON
+5. Tap "Test Notification" button
+6. ✓ VERIFY: You receive a test notification in system tray
+7. Read the notification message
+
+Step 2: Text-to-Speech Test
+----------------------------
+1. Return to app
+2. Navigate to "Partnerships" tab
+3. ✓ VERIFY: Listen for TTS announcement (should be slow and clear at 0.3 speed)
+4. Notice the smooth fade-in animation of the list
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 2: CREATE COMPANIES WITH DIFFERENT STATUSES
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Create companies to associate with partnerships later
+
+Step 3: Create Active Company with Website (Will get verified badge)
+---------------------------------------------------------------------
+1. Tap "Companies" tab in bottom navigation
+2. Tap purple "Add Company" FAB (floating action button) with gradient
+3. Fill in the form:
+   - Name: "TechCorp Solutions"
+   - Status: Select "Active" (green checkmark icon)
+   - Industry: "Technology"
+   - Description: "Leading technology solutions provider with global presence" (min 10 chars)
+   - Website: "https://techcorp.example.com"
+   - Email: "contact@techcorp.com"
+   - Phone: "+1-555-0123"
+   - Address: "123 Tech Street, Silicon Valley, CA 94000"
+4. Tap "Submit" button (gradient purple)
+5. ✓ VERIFY: Success message appears
+6. ✓ VERIFY: TTS announces company creation
+7. ✓ VERIFY: You see a green verified checkmark icon next to TechCorp (has website)
+
+Step 4: Create Pending Verification Company
+--------------------------------------------
+1. Tap purple "Add Company" FAB again
+2. Fill in the form:
+   - Name: "StartUp Innovations"
+   - Status: Select "Pending Verification" (blue pending icon)
+   - Industry: "Software Development"
+   - Description: "Innovative startup focusing on AI and machine learning solutions" (min 10 chars)
+   - Website: (leave empty)
+   - Email: "hello@startup.com"
+   - Phone: "+1-555-0124"
+   - Address: "456 Innovation Ave, Austin, TX 78701"
+3. Tap "Submit"
+4. ✓ VERIFY: Company created with blue pending icon
+
+Step 5: Create Inactive Company
+--------------------------------
+1. Tap purple "Add Company" FAB again
+2. Fill in the form:
+   - Name: "Legacy Industries"
+   - Status: Select "Inactive" (orange pause icon)
+   - Industry: "Manufacturing"
+   - Description: "Traditional manufacturing company currently restructuring operations" (min 10 chars)
+   - Website: (leave empty)
+   - Email: "info@legacy.com"
+   - Phone: "+1-555-0125"
+   - Address: "789 Industrial Blvd, Detroit, MI 48201"
+3. Tap "Submit"
+4. ✓ VERIFY: Company created with orange pause icon
+
+Step 6: Create Fourth Company (Will get badge later)
+-----------------------------------------------------
+1. Tap purple "Add Company" FAB again
+2. Fill in the form:
+   - Name: "Global Enterprises"
+   - Status: Select "Active" (green checkmark)
+   - Industry: "Consulting"
+   - Description: "International consulting firm specializing in business transformation" (min 10 chars)
+   - Website: "https://global-ent.example.com"
+   - Email: "contact@globalent.com"
+   - Phone: "+1-555-0126"
+   - Address: "321 Corporate Plaza, New York, NY 10001"
+3. Tap "Submit"
+4. ✓ VERIFY: 4 companies now visible in list
+5. ✓ VERIFY: Green verified icon on TechCorp and Global Enterprises (both have websites)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 3: CREATE PARTNERSHIPS
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Create partnerships with different types and statuses
+
+Step 7: Create Active Educational Partnership
+----------------------------------------------
+1. Tap "Partnerships" tab in bottom navigation
+2. Tap purple "Add Partnership" FAB with gradient
+3. Fill in the form:
+   - Partner Name: "University Tech Alliance"
+   - Type: Select "Educational Institution"
+   - Start Date: Tap calendar, select today's date
+   - Status: "Active"
+   - Description: "Collaboration with leading universities for research and development programs" (min 10 chars)
+4. Tap "Submit" button
+5. ✓ VERIFY: Notification appears: "Partnership Created: University Tech Alliance"
+6. ✓ VERIFY: Check notification tray - you received a system notification
+7. ✓ VERIFY: Partnership card shows with gradient background and animations
+
+Step 8: Create Pending Enterprise Partnership
+----------------------------------------------
+1. Tap purple "Add Partnership" FAB
+2. Fill in the form:
+   - Partner Name: "Corporate Innovation Hub"
+   - Type: Select "Enterprise"
+   - Start Date: Select today's date
+   - Status: "Pending"
+   - Description: "Strategic partnership for digital transformation and innovation initiatives" (min 10 chars)
+3. Tap "Submit"
+4. ✓ VERIFY: Notification received for partnership creation
+5. ✓ VERIFY: Partnership has yellow/orange pending indicator
+
+Step 9: Create Active Government Partnership
+---------------------------------------------
+1. Tap purple "Add Partnership" FAB
+2. Fill in the form:
+   - Partner Name: "Smart City Initiative"
+   - Type: Select "Government Agency"
+   - Start Date: Select today's date
+   - Status: "Active"
+   - Description: "Public-private partnership for smart city infrastructure and services development" (min 10 chars)
+3. Tap "Submit"
+4. ✓ VERIFY: 3 partnerships now visible
+
+Step 10: Create Expired Organization Partnership
+-------------------------------------------------
+1. Tap purple "Add Partnership" FAB
+2. Fill in the form:
+   - Partner Name: "Non-Profit Tech Foundation"
+   - Type: Select "Organization"
+   - Start Date: Tap calendar, select a date from 13+ months ago
+   - Status: "Active" (will show as expired)
+   - Description: "Supporting non-profit organizations with technology solutions and expertise" (min 10 chars)
+3. Tap "Submit"
+4. ✓ VERIFY: Partnership card shows red "Expired" status (automatically calculated from date)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 4: COMPANY-PARTNERSHIP ASSOCIATIONS & CONFETTI
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Link companies to partnerships and trigger confetti animation
+
+Step 11: Associate TechCorp with University Partnership (1st Association)
+--------------------------------------------------------------------------
+1. In Partnerships tab, tap on "University Tech Alliance" card
+2. Partnership details page opens
+3. Scroll down to "Associated Companies" section
+4. Tap "Associate Company" button
+5. In dialog, select "TechCorp Solutions"
+6. Tap "Associate"
+7. 🎊 VERIFY: Purple confetti rains down for 3 seconds (celebration animation!)
+8. ✓ VERIFY: TechCorp appears in associated companies list
+9. Tap back button
+
+Step 12: Associate Multiple Companies with University Partnership (2nd & 3rd)
+------------------------------------------------------------------------------
+1. Tap "University Tech Alliance" card again
+2. Tap "Associate Company" button
+3. Select "StartUp Innovations"
+4. Tap "Associate"
+5. 🎊 VERIFY: Confetti animation plays again
+6. Tap "Associate Company" button again
+7. Select "Global Enterprises"
+8. Tap "Associate"
+9. 🎊 VERIFY: Confetti animation plays again
+10. ✓ VERIFY: 3 companies now listed under this partnership
+11. Tap back button
+
+Step 13: Associate Global Enterprises with More Partnerships (Earn Badge)
+--------------------------------------------------------------------------
+1. Tap on "Corporate Innovation Hub" card
+2. Tap "Associate Company" button
+3. Select "Global Enterprises"
+4. Tap "Associate"
+5. 🎊 VERIFY: Confetti animation
+6. Tap back button
+
+7. Tap on "Smart City Initiative" card
+8. Tap "Associate Company" button
+9. Select "Global Enterprises"
+10. Tap "Associate"
+11. 🎊 VERIFY: Confetti animation
+12. Tap back button
+
+Step 14: Verify Global Enterprises Has Badge (3+ Partnerships)
+---------------------------------------------------------------
+1. Switch to "Companies" tab
+2. Find "Global Enterprises" in the list
+3. ✓ VERIFY: Gold badge icon appears with number "3" overlay
+4. ✓ VERIFY: Badge tooltip shows "3+ Partnerships"
+5. ✓ VERIFY: Green verified checkmark also visible (has website)
+6. ✓ VERIFY: Purple partnership counter chip shows "🤝 3 partnerships"
+
+Step 15: Associate TechCorp with More Partnerships (Earn Badge)
+----------------------------------------------------------------
+1. Switch back to "Partnerships" tab
+2. Tap "Corporate Innovation Hub" card
+3. Tap "Associate Company" button
+4. Select "TechCorp Solutions"
+5. Tap "Associate"
+6. 🎊 VERIFY: Confetti animation
+7. Tap back
+
+8. Tap "Smart City Initiative" card
+9. Tap "Associate Company" button
+10. Select "TechCorp Solutions"
+11. Tap "Associate"
+12. 🎊 VERIFY: Confetti animation
+13. Tap back
+
+14. Switch to "Companies" tab
+15. Find "TechCorp Solutions"
+16. ✓ VERIFY: Gold badge with "3" appears
+17. ✓ VERIFY: Verified checkmark still visible
+18. ✓ VERIFY: Partnership counter shows "🤝 3 partnerships"
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 5: SEARCH & FILTER TESTING
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Test search functionality and filters
+
+Step 16: Search Partnerships
+-----------------------------
+1. In "Partnerships" tab
+2. Tap the search bar at the top
+3. Type "tech"
+4. ✓ VERIFY: Results filter to show partnerships with "tech" in name/description
+5. ✓ VERIFY: Results counter updates (e.g., "2 of 4 partnerships")
+6. Tap X icon to clear search
+7. ✓ VERIFY: All partnerships visible again
+
+Step 17: Filter Partnerships by Status
+---------------------------------------
+1. Tap "Status" filter chip
+2. Select "Active" (green checkmark)
+3. ✓ VERIFY: Only active partnerships visible
+4. ✓ VERIFY: Results counter shows filtered count
+5. Tap "Status" chip again
+6. Select "Pending" (orange pending icon)
+7. ✓ VERIFY: Only pending partnerships visible
+8. Tap "Clear" button
+9. ✓ VERIFY: All partnerships visible again
+
+Step 18: Filter Partnerships by Type
+-------------------------------------
+1. Tap "Type" filter chip
+2. Select "Educational Institution"
+3. ✓ VERIFY: Only University Tech Alliance visible
+4. Tap "Type" chip again
+5. Select "Government Agency"
+6. ✓ VERIFY: Only Smart City Initiative visible
+7. Tap "Clear" button
+
+Step 19: Combine Search and Filters
+------------------------------------
+1. Type "innovation" in search bar
+2. Tap "Status" filter chip
+3. Select "Pending"
+4. ✓ VERIFY: Shows only "Corporate Innovation Hub" (matches both search and filter)
+5. ✓ VERIFY: Results counter accurate
+6. Tap "Clear" button to reset
+
+Step 20: Search Companies
+--------------------------
+1. Switch to "Companies" tab
+2. Tap search bar
+3. Type "tech"
+4. ✓ VERIFY: TechCorp Solutions visible
+5. ✓ VERIFY: Results counter shows "1 of 4 companies"
+6. Clear search
+7. Type "global"
+8. ✓ VERIFY: Global Enterprises visible with badge and verified icon
+9. Clear search
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 6: ANALYTICS DASHBOARD & ANIMATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: View analytics with animated metrics
+
+Step 21: View Analytics Dashboard
+----------------------------------
+1. Tap "Analytics" tab in bottom navigation
+2. ✓ VERIFY: Animated counting animation plays for all metrics:
+   - Total Partnerships counter animates from 0 to 4
+   - Active Partnerships counter animates
+   - Total Companies counter animates from 0 to 4
+   - Active Companies counter animates
+3. ✓ VERIFY: Progress bars animate smoothly (1200ms duration)
+4. ✓ VERIFY: Partnership Types chart shows distribution
+5. ✓ VERIFY: Status breakdown shows Active, Pending, Expired counts
+6. Scroll down to see all statistics
+
+Step 22: Test Analytics Refresh
+--------------------------------
+1. Pull down on analytics page (pull-to-refresh gesture)
+2. ✓ VERIFY: Counters animate again
+3. ✓ VERIFY: All numbers update correctly
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 7: EDIT & UPDATE OPERATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Test editing and status updates
+
+Step 23: Update Partnership Status (Trigger Notification)
+----------------------------------------------------------
+1. Go to "Partnerships" tab
+2. Tap on "Corporate Innovation Hub" card (currently Pending)
+3. Tap "Edit Partnership" button (pencil icon in top bar)
+4. Change Status from "Pending" to "Active"
+5. Tap "Submit"
+6. ✓ VERIFY: Notification appears: "Status Changed: Pending → Active"
+7. ✓ VERIFY: System notification received
+8. ✓ VERIFY: Partnership card now shows green "Active" status
+9. Tap back if needed
+
+Step 24: Update Company Status
+-------------------------------
+1. Switch to "Companies" tab
+2. Long-press or tap menu on "StartUp Innovations"
+3. Select "Edit" option
+4. Change Status from "Pending Verification" to "Active"
+5. Tap "Submit"
+6. ✓ VERIFY: Status icon changes from blue pending to green checkmark
+7. ✓ VERIFY: Status color updates in the card
+
+Step 25: Edit Company to Remove Website (Remove Verified Badge)
+----------------------------------------------------------------
+1. Still in "Companies" tab
+2. Find "TechCorp Solutions"
+3. Tap menu (three dots) → "Edit"
+4. Clear the "Website" field (delete the URL)
+5. Tap "Submit"
+6. ✓ VERIFY: Green verified checkmark disappears
+7. ✓ VERIFY: Gold badge with "3" still visible (still has 3 partnerships)
+8. ✓ VERIFY: Partnership counter chip still shows "🤝 3 partnerships"
+
+Step 26: Edit Company to Add Website Back (Restore Verified Badge)
+-------------------------------------------------------------------
+1. Tap menu on "TechCorp Solutions" → "Edit"
+2. Fill in Website: "https://techcorp.example.com"
+3. Tap "Submit"
+4. ✓ VERIFY: Green verified checkmark reappears
+5. ✓ VERIFY: Both verified and badge icons visible
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 8: BACKUP & RESTORE
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Test data backup and restore functionality
+
+Step 27: Export Backup
+-----------------------
+1. Go to "Settings" tab
+2. Scroll to "Backup & Restore" section
+3. Tap "Export Backup" button
+4. Choose save location (e.g., Downloads folder)
+5. ✓ VERIFY: Success message appears
+6. ✓ VERIFY: File saved as "best_jobs_backup_YYYYMMDD_HHmmss.json"
+7. Remember the file location
+
+Step 28: Clear Some Data
+-------------------------
+1. Return to "Partnerships" tab
+2. Long-press or tap menu on "Non-Profit Tech Foundation"
+3. Select "Delete" option
+4. Confirm deletion
+5. ✓ VERIFY: Partnership removed from list
+6. ✓ VERIFY: Now shows 3 partnerships instead of 4
+
+Step 29: Import Backup (Restore Deleted Data)
+----------------------------------------------
+1. Go to "Settings" tab
+2. Scroll to "Backup & Restore" section
+3. Tap "Import Backup" button
+4. Navigate to your backup file from Step 27
+5. Select the JSON file
+6. Confirm restoration
+7. ✓ VERIFY: Success message appears
+8. Go to "Partnerships" tab
+9. ✓ VERIFY: "Non-Profit Tech Foundation" is back
+10. ✓ VERIFY: All 4 partnerships visible again
+11. ✓ VERIFY: All associations preserved
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 9: SCHEDULED NOTIFICATIONS & REMINDERS
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Test reminder system (Note: Some require waiting)
+
+Step 30: Verify Pending Partnership Reminder (7-Day Wait)
+----------------------------------------------------------
+1. Create a new partnership with "Pending" status
+2. ✓ VERIFY: You'll receive a reminder notification in 7 days
+3. (Optional) Change device date to test faster
+
+Step 31: Verify Expiry Alert (30-Day Notice)
+---------------------------------------------
+1. Check partnerships approaching 1-year anniversary
+2. ✓ VERIFY: Partnerships expiring in next 30 days show warning
+3. ✓ VERIFY: Notification sent 30 days before expiry
+
+Step 32: Daily Review Reminder (Optional)
+------------------------------------------
+1. If enabled, you'll receive daily reminder at 9 AM
+2. Reminds you to review pending partnerships
+3. Can disable in Settings → Notifications
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 10: UI/UX VERIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Verify all visual enhancements and animations
+
+Step 33: Bottom Navigation Bar
+-------------------------------
+1. Tap each tab in bottom navigation
+2. ✓ VERIFY: Selected tab has purple highlight
+3. ✓ VERIFY: Icons change to filled version when selected
+4. ✓ VERIFY: Smooth transitions between tabs
+5. ✓ VERIFY: All 4 tabs present: Analytics, Partnerships, Companies, Settings
+
+Step 34: Floating Action Buttons (FAB)
+---------------------------------------
+1. In "Partnerships" tab
+2. ✓ VERIFY: Purple gradient FAB with "+" icon
+3. ✓ VERIFY: Hover/press effect
+4. Switch to "Companies" tab
+5. ✓ VERIFY: Purple gradient FAB present
+6. ✓ VERIFY: Smooth animations
+
+Step 35: Card Designs
+----------------------
+1. In "Partnerships" tab
+2. ✓ VERIFY: Cards have rounded corners
+3. ✓ VERIFY: Gradient backgrounds (purple theme)
+4. ✓ VERIFY: Shadows for depth
+5. ✓ VERIFY: Status badges with colored icons
+6. Switch to "Companies" tab
+7. ✓ VERIFY: Company cards have similar styling
+8. ✓ VERIFY: Status icons with colors (green/orange/blue/red)
+9. ✓ VERIFY: Badges and verified icons positioned correctly
+
+Step 36: Form Styling
+----------------------
+1. Tap "Add Partnership" FAB
+2. ✓ VERIFY: Form card has gradient header with icon
+3. ✓ VERIFY: All input fields have rounded borders (12px radius)
+4. ✓ VERIFY: Purple theme consistent throughout
+5. ✓ VERIFY: Filled backgrounds on text fields
+6. ✓ VERIFY: Error messages show ⚠️ icon
+7. Cancel and try "Add Company"
+8. ✓ VERIFY: Same styling consistency
+
+Step 37: Search Bars
+---------------------
+1. In "Partnerships" tab
+2. ✓ VERIFY: Search bar has semi-transparent white background
+3. ✓ VERIFY: Search icon on left
+4. ✓ VERIFY: Clear X button appears when typing
+5. ✓ VERIFY: Smooth animations
+
+Step 38: Filter Chips
+----------------------
+1. ✓ VERIFY: Filter chips are horizontally scrollable
+2. ✓ VERIFY: Selected filters are white background
+3. ✓ VERIFY: Unselected filters are transparent with border
+4. ✓ VERIFY: Icons displayed for each filter
+5. ✓ VERIFY: Checkmarks in dropdown for selected items
+6. ✓ VERIFY: "Clear" button visible when filters active
+
+Step 39: Top Bar
+-----------------
+1. Open any partnership or company details
+2. ✓ VERIFY: Top bar has gradient background
+3. ✓ VERIFY: Back button on left
+4. ✓ VERIFY: Action buttons (edit, delete, etc.) on right
+5. ✓ VERIFY: Title centered
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 11: HERO ANIMATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Test Hero transition animations
+
+Step 40: Partnership Card to Details Animation
+-----------------------------------------------
+1. In "Partnerships" tab
+2. Tap on any partnership card
+3. ✓ VERIFY: Card image/icon smoothly animates into details page
+4. ✓ VERIFY: Seamless transition
+5. Tap back button
+6. ✓ VERIFY: Reverse animation back to list
+
+Step 41: Company Card Animation
+--------------------------------
+1. In "Companies" tab
+2. Tap on any company card
+3. ✓ VERIFY: Hero animation on company icon/image
+4. Tap back
+5. ✓ VERIFY: Smooth return animation
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 12: EDGE CASES & ERROR HANDLING
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Test validation and error scenarios
+
+Step 42: Test Form Validation
+------------------------------
+1. Tap "Add Partnership" FAB
+2. Leave "Partner Name" empty
+3. Tap "Submit"
+4. ✓ VERIFY: Error message "⚠️ Please enter partner name"
+5. Fill in name but leave description empty
+6. Tap "Submit"
+7. ✓ VERIFY: Error message appears
+8. Enter description with only 5 characters
+9. Tap "Submit"
+10. ✓ VERIFY: Error message "⚠️ Description must be at least 10 characters"
+11. Cancel
+
+Step 43: Test Company Form Validation
+--------------------------------------
+1. Tap "Add Company" FAB
+2. Try submitting with empty required fields
+3. ✓ VERIFY: All required field errors show with ⚠️ icon
+4. Fill name but leave status unselected
+5. ✓ VERIFY: Error appears
+6. Enter description with 8 characters
+7. ✓ VERIFY: Error for minimum 10 characters
+8. Cancel
+
+Step 44: Test Empty States
+---------------------------
+1. Use search to find non-existent item
+2. Type "zzzzz" in search bar
+3. ✓ VERIFY: Empty state message "No partnerships match your search"
+4. Clear search
+5. Apply filters that return no results
+6. ✓ VERIFY: Appropriate empty state message
+
+Step 45: Test Duplicate Association
+------------------------------------
+1. Go to any partnership details
+2. Try to associate the same company twice
+3. ✓ VERIFY: Proper error message or prevention mechanism
+4. ✓ VERIFY: No duplicate companies in list
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 13: PERFORMANCE & RESPONSIVENESS
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Verify smooth performance
+
+Step 46: Test List Scrolling
+-----------------------------
+1. In "Partnerships" tab (with all items visible)
+2. Scroll up and down quickly
+3. ✓ VERIFY: Smooth 60fps scrolling
+4. ✓ VERIFY: No lag or stuttering
+5. Switch to "Companies" tab
+6. Scroll through companies list
+7. ✓ VERIFY: Smooth performance
+
+Step 47: Test Animation Performance
+------------------------------------
+1. Go to "Analytics" tab
+2. Pull to refresh multiple times
+3. ✓ VERIFY: Animations remain smooth
+4. ✓ VERIFY: No dropped frames during counting animation
+5. Go to "Partnerships" and tap cards repeatedly
+6. ✓ VERIFY: Hero animations stay smooth
+
+Step 48: Test Search Performance
+---------------------------------
+1. Type in search bar quickly
+2. ✓ VERIFY: Results update instantly
+3. ✓ VERIFY: No lag while typing
+4. Apply and remove filters rapidly
+5. ✓ VERIFY: Smooth filter transitions
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 14: FINAL VERIFICATION CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Comprehensive feature checklist
+
+✓ Text-to-Speech Working:
+  [ ] Slow speech rate (0.3 speed)
+  [ ] Clear announcements on tab changes
+
+✓ Design Enhancements:
+  [ ] Purple theme consistent (#8B5CF6, #6366F1)
+  [ ] Gradient backgrounds on cards and buttons
+  [ ] Rounded corners (12px) on all components
+  [ ] Shadows for depth
+  [ ] Enhanced bottom navigation
+  [ ] Gradient FABs with icons
+
+✓ Animations:
+  [ ] Analytics counting animation (0 to actual number)
+  [ ] Progress bar animations (1200ms)
+  [ ] Hero animations on card taps
+  [ ] Fade-in animations on lists (800ms)
+  [ ] Confetti animation on associations (3 seconds, purple theme)
+
+✓ Search & Filter:
+  [ ] Partnerships search working
+  [ ] Companies search working
+  [ ] Status filter working
+  [ ] Type filter working
+  [ ] Clear filters button working
+  [ ] Results counter accurate
+  [ ] Empty states appropriate
+
+✓ Forms:
+  [ ] All fields required
+  [ ] Description minimum 10 characters
+  [ ] Enhanced styling matching theme
+  [ ] Validation errors with ⚠️ icon
+  [ ] Status dropdown with colored icons
+  [ ] Gradient card headers
+
+✓ Company Status System:
+  [ ] Status persists through edits
+  [ ] Status icons correct (check/pause/pending/block)
+  [ ] Status colors correct (green/orange/blue/red)
+  [ ] Active, Inactive, Pending Verification, Blocked all work
+
+✓ Badges & Icons:
+  [ ] Verified icon (green checkmark) for companies with websites
+  [ ] Badge icon with count for companies with 3+ partnerships
+  [ ] Partnership counter chip for all companies with partnerships
+  [ ] Badges update dynamically when associations change
+  [ ] Tooltips work on badges
+
+✓ Notifications:
+  [ ] Partnership created notifications
+  [ ] Status changed notifications
+  [ ] Pending reminders (7 days)
+  [ ] Expiry alerts (30 days before)
+  [ ] Daily review reminders
+  [ ] Test notification button works
+  [ ] Permissions requested properly
+
+✓ Backup & Restore:
+  [ ] Export backup creates JSON file
+  [ ] Backup includes partnerships and companies
+  [ ] Import backup restores data
+  [ ] Backup validation works
+  [ ] File picker integration working
+
+✓ Associations:
+  [ ] Can associate companies with partnerships
+  [ ] Confetti plays on each association
+  [ ] Associated companies display in partnership details
+  [ ] Partnership count updates on company cards
+  [ ] Badges appear at 3+ partnerships
+  [ ] Bidirectional relationship working
+
+✓ Settings:
+  [ ] Notifications toggle works
+  [ ] Backup/restore buttons work
+  [ ] Clear data option works (with confirmation)
+  [ ] App info displays correctly
+
+✓ Data Persistence:
+  [ ] Companies save and load correctly
+  [ ] Partnerships save and load correctly
+  [ ] Associations persist through app restart
+  [ ] Status updates persist
+  [ ] All edits save properly
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PHASE 15: APP RESTART TEST
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJECTIVE: Verify data persistence
+
+Step 49: Close and Restart App
+-------------------------------
+1. Close the app completely (kill from recent apps)
+2. Wait 5 seconds
+3. Launch app again
+4. ✓ VERIFY: All partnerships still visible
+5. ✓ VERIFY: All companies still visible
+6. ✓ VERIFY: All associations preserved
+7. ✓ VERIFY: Company badges still show correct counts
+8. ✓ VERIFY: Verified icons still showing
+9. ✓ VERIFY: Status values unchanged
+10. Go to Analytics
+11. ✓ VERIFY: Counts accurate after restart
+
+
+═══════════════════════════════════════════════════════════════════════════════
+SUMMARY OF WHAT WAS TESTED
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ FEATURES TESTED:
+1. Notifications system (creation, status change, reminders, alerts)
+2. Text-to-speech with slow speed (0.3 rate)
+3. Company creation with 4 different statuses
+4. Partnership creation with multiple types
+5. Company-partnership associations (8+ associations made)
+6. Confetti animation (triggered multiple times)
+7. Badge system (verified 2 companies earned badges)
+8. Verified icon system (tested add/remove website)
+9. Partnership counter display
+10. Search functionality (partnerships and companies)
+11. Filter system (status and type filters)
+12. Combined search and filters
+13. Analytics dashboard with animations
+14. Form validation (required fields, minimum characters)
+15. Status updates and persistence
+16. Edit operations (partnerships and companies)
+17. Backup export
+18. Backup import and restore
+19. Bottom navigation (all 4 tabs)
+20. FAB buttons (gradient styling)
+21. Card designs (gradients, shadows, rounded corners)
+22. Form styling (enhanced inputs, colored dropdowns)
+23. Search bars (transparent backgrounds, animations)
+24. Filter chips (scrollable, color-coded)
+25. Top bar (gradient, action buttons)
+26. Hero animations (card to details transitions)
+27. Empty states
+28. Error handling
+29. List scrolling performance
+30. Animation performance
+31. Data persistence through app restart
+
+✅ CONNECTIONS VERIFIED:
+- Companies ↔ Partnerships (bidirectional relationship)
+- Partnerships → Associations → Company Badges
+- Company Website → Verified Icon
+- Partnership Count → Badge Display (3+ threshold)
+- Status Changes → Notifications
+- Associations → Confetti Animations
+- Filters → Search → Results Counter
+- Backup → Export → Import → Restore
+- Form Submissions → Data Persistence → Analytics Update
+
+✅ VISUAL ENHANCEMENTS VERIFIED:
+- Purple theme consistency (#8B5CF6, #6366F1, #6D3FAD)
+- Gradient backgrounds throughout
+- Rounded corners (12px radius)
+- Animated counters in analytics
+- Progress bar animations
+- Hero transitions
+- Confetti celebrations
+- Badge overlays
+- Icon colors matching status
+
+
+═══════════════════════════════════════════════════════════════════════════════
+EXPECTED FINAL STATE
+═══════════════════════════════════════════════════════════════════════════════
+
+After completing this scenario, you should have:
+
+📊 ANALYTICS TAB:
+- Total Partnerships: 4
+- Active Partnerships: 3
+- Total Companies: 4
+- Active Companies: 3 or 4 (depending on edits)
+- Partnership Types breakdown chart
+- Animated metrics
+
+🤝 PARTNERSHIPS TAB:
+- University Tech Alliance (Active) - 3 associated companies
+- Corporate Innovation Hub (Active) - 2 associated companies
+- Smart City Initiative (Active) - 2 associated companies
+- Non-Profit Tech Foundation (Expired) - 0 associated companies
+
+🏢 COMPANIES TAB:
+- TechCorp Solutions (Active) - ✓ verified + 🏆 badge "3" + 🤝 3 partnerships
+- Global Enterprises (Active) - ✓ verified + 🏆 badge "3" + 🤝 3 partnerships
+- StartUp Innovations (Active) - 🤝 1 partnership
+- Legacy Industries (Inactive) - no badges
+
+🔔 NOTIFICATIONS:
+- Multiple system notifications received
+- Notifications enabled in settings
+- Test notification confirmed working
+
+💾 BACKUP:
+- At least 1 backup file saved
+- Backup tested and verified working
+- All data preserved through backup/restore cycle
+
+
+═══════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ If confetti doesn't appear:
+   → Check that confetti package is installed
+   → Verify permissions granted
+   → Try creating a new association
+
+❌ If notifications don't work:
+   → Go to Settings → Enable Notifications
+   → Grant permissions when prompted
+   → Try Test Notification button
+   → Check device notification settings
+
+❌ If badges don't appear:
+   → Ensure company has 3+ associations
+   → Try closing and reopening Companies tab
+   → Check that getPartnershipsForCompany() is working
+
+❌ If verified icon missing:
+   → Ensure company has website URL filled in
+   → Edit company to add/remove website to test
+
+❌ If animations lag:
+   → Close and restart app
+   → Ensure emulator has sufficient resources
+   → Try on physical device for better performance
+
+❌ If search returns no results:
+   → Check if filters are active
+   → Clear all filters
+   → Verify search term spelling
+   → Pull to refresh
+
+
+═══════════════════════════════════════════════════════════════════════════════
+TIME ESTIMATE
+═══════════════════════════════════════════════════════════════════════════════
+
+⏱️ ESTIMATED TESTING TIME:
+- Phase 1 (Setup): 5 minutes
+- Phase 2 (Companies): 10 minutes
+- Phase 3 (Partnerships): 10 minutes
+- Phase 4 (Associations): 15 minutes
+- Phase 5 (Search/Filter): 10 minutes
+- Phase 6 (Analytics): 5 minutes
+- Phase 7 (Edits): 10 minutes
+- Phase 8 (Backup): 5 minutes
+- Phase 9 (Reminders): 2 minutes
+- Phase 10-13 (UI/UX): 15 minutes
+- Phase 14 (Checklist): 5 minutes
+- Phase 15 (Restart): 3 minutes
+
+TOTAL: ~90-120 minutes for complete thorough testing
+
+
+═══════════════════════════════════════════════════════════════════════════════
+NOTES
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 This scenario tests ALL features and their interconnections
+💡 Every component is tested in relation to others
+💡 All animations and visual enhancements are verified
+💡 Both happy paths and edge cases are covered
+💡 Data persistence is verified through restart
+💡 The scenario follows a logical flow that builds upon previous steps
+💡 Each verification point (✓) is clearly marked
+💡 Expected outcomes are specified for each step
+
+🎯 By completing this scenario, you will have:
+   ✅ Created companies with all 4 status types
+   ✅ Created partnerships with multiple types
+   ✅ Made 8+ company-partnership associations
+   ✅ Seen confetti animation 8+ times
+   ✅ Earned badges for 2 companies (3+ partnerships each)
+   ✅ Verified 2 companies with websites
+   ✅ Tested all search and filter combinations
+   ✅ Viewed all animations and transitions
+   ✅ Received multiple notifications
+   ✅ Backed up and restored data
+   ✅ Verified data persistence
+   ✅ Tested all CRUD operations (Create, Read, Update, Delete)
+   ✅ Explored all 4 main tabs
+   ✅ Validated all forms
+   ✅ Experienced the complete app workflow
+
+
+═══════════════════════════════════════════════════════════════════════════════
+END OF TESTING SCENARIO
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 Document your findings, note any bugs, and enjoy testing! 🎉
+
+For questions or issues, refer to:
+- NEW_FEATURES.md (feature documentation)
+- ENHANCEMENT_IDEAS.md (future improvements)
+- TODO.md (development notes)

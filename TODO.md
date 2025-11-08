@@ -1,0 +1,8 @@
+- [x] Create partnership_form.dart for creating new partnerships
+- [x] Create partnership_details.dart for tracking, associating, closing/deleting partnerships
+- [x] Update main.dart to add routes for new screens
+- [x] Update bottom_nav.dart if needed for navigation
+- [x] Create company_list.dart for managing companies
+- [x] Create analytics_dashboard.dart for analytics
+- [x] Update main.dart to handle bottom navigation
+- [ ] Test the new interfaces by running the app

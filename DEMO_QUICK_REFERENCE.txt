@@ -1,0 +1,122 @@
+# 🎯 Quick Reference Card - Test Reminders Demo
+
+## 📍 WHERE TO FIND IT
+```
+Bottom Navigation → Settings Tab → Scroll Down → Yellow Card
+Card Title: "🎓 Test Scheduled Reminders"
+```
+
+## 🔘 THREE BUTTONS
+
+### 1️⃣ Test Pending Reminder (Orange Button)
+```
+Real behavior: Sent 7 days after partnership marked "Pending"
+Test button: Sends immediately
+Notification: "⏰ Pending Partnership Reminder - Don't forget to follow up on: [Name]"
+```
+
+### 2️⃣ Test Expiry Alert (Red Button)
+```
+Real behavior: Sent 30 days before partnership expires (1 year from start)
+Test button: Sends immediately
+Notification: "⚠️ Partnership Expiring Soon - [Name] expires in X days!"
+```
+
+### 3️⃣ Test Daily Review (Yellow Button)
+```
+Real behavior: Sent every morning at 9:00 AM
+Test button: Sends immediately
+Notification: "📋 Daily Partnership Review - You have X pending partnerships"
+```
+
+## 💬 WHAT TO SAY TO PROFESSOR
+
+### Opening:
+> "I've implemented a scheduled notification system with three types of automatic reminders. To demonstrate them without waiting days, I added test buttons that trigger notifications instantly."
+
+### During Demo:
+> "This button simulates the [TYPE] reminder. In production, this would be sent automatically [WHEN]. Let me show you..."
+> 
+> [Tap button → Pull down notifications]
+> 
+> "There it is! The notification uses real data from the app."
+
+### Closing:
+> "All three notification types work automatically in the background using flutter_local_notifications. The test buttons are just for demonstration - they call the same notification methods but skip the time delay."
+
+## ✅ FIXES INCLUDED
+
+### Bug #1: Company Status Overflow
+- **Problem**: "Pending Verification" text overflowed by 18 pixels
+- **Fixed**: Wrapped in Flexible widget with proper text overflow handling
+- **Result**: All status texts fit perfectly now
+
+### Enhancement #2: Test Reminder Buttons
+- **Problem**: Testing scheduled reminders required changing device date/time
+- **Solution**: Added instant test buttons in Settings
+- **Result**: Can demo all three notification types immediately
+
+## 🎓 PROFESSOR QUESTIONS & ANSWERS
+
+**Q: "How do the reminders actually work?"**
+A: "They use flutter_local_notifications package to schedule notifications based on DateTime calculations. The NotificationService schedules them when partnerships are created or updated, then the OS delivers them at the right time."
+
+**Q: "Why the test buttons?"**
+A: "Testing time-based features normally requires waiting or changing device time. These buttons let me demonstrate the notification system instantly while keeping the real scheduling code unchanged."
+
+**Q: "Can users disable notifications?"**
+A: "Yes! There's a toggle in Settings to enable/disable all notifications, plus they can manage permissions in device settings."
+
+**Q: "What if users miss a notification?"**
+A: "Notifications stay in the system tray until dismissed. Users can also check partnership status directly in the app - pending items are color-coded."
+
+## 📋 DEMO CHECKLIST
+
+✅ Navigate to Settings  
+✅ Show yellow "Test Scheduled Reminders" card  
+✅ Explain: "Demo mode - triggers instantly"  
+✅ Tap first button (Pending Reminder)  
+✅ Pull down notification shade  
+✅ Show notification content  
+✅ Explain: "Normally sent 7 days later"  
+✅ Tap second button (Expiry Alert)  
+✅ Show notification  
+✅ Tap third button (Daily Review)  
+✅ Show notification  
+✅ Explain: "All three work automatically in production"  
+
+## 🎬 30-SECOND DEMO SCRIPT
+
+"Let me show you the notification system. [Navigate to Settings, scroll to yellow card] 
+
+I've added these test buttons to demonstrate scheduled reminders instantly. 
+
+[Tap Pending Reminder] This reminds users to follow up on pending partnerships - normally sent 7 days after marking as pending. 
+
+[Pull down notifications] See? It uses real partnership data. 
+
+[Tap Expiry Alert] This warns about partnerships expiring soon - sent 30 days before expiry. 
+
+[Tap Daily Review] And this daily reminder lists pending items - sent every morning at 9 AM.
+
+All three work automatically in production. The test buttons just skip the time delay for demonstration."
+
+## 📱 VISUAL CUES
+
+- **Yellow Card** = Testing feature (not for production users)
+- **Orange Button** = Pending reminder (7 days)
+- **Red Button** = Expiry alert (30 days)
+- **Yellow Button** = Daily review (9 AM)
+- **Info Text** = Explains it's demo mode
+
+## 💡 PRO TIPS
+
+1. Create at least 1 pending partnership before demo (so test buttons have real data)
+2. Pull down notification shade slowly (more dramatic effect)
+3. Mention the notification count if multiple notifications accumulate
+4. Point out that notifications use emoji (modern, engaging UX)
+5. Emphasize "automatic" and "intelligent" aspects
+
+---
+
+**Print this card and keep it handy during demo!** 📄✨
